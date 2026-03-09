@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Login
+{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-card">
+    <p class="eyebrow">Welcome Back</p>
+    <h1 class="section-title">Login to your account</h1>
+    <p class="section-subtitle">Share new tweets and manage your existing posts.</p>
+
+    <form method="post" class="app-form mt-4">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+      <div class="form-error">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      {% for field in form %}
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}
+        <div class="invalid-hint">{{ error }}</div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+
+      <button type="submit" class="btn btn-brand">Login</button>
+    </form>
+
+    <p class="mt-3 mb-0">Don't have an account? <a href="{% url 'register' %}">Register now</a>.</p>
+  </div>
+</section>
+{% endblock %}

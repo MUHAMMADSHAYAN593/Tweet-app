@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Delete Tweet
+{% endblock %}
+
+{% block content %}
+
+<section class="danger-shell">
+  <div class="danger-card">
+    <p class="eyebrow">Danger Zone</p>
+    <h1 class="section-title">Delete this tweet?</h1>
+    <p class="mb-2">This action cannot be undone. You are about to remove:</p>
+    <p class="mb-0"><strong>"{{ tweet.text|truncatechars:140 }}"</strong></p>
+
+    <form method="post" class="d-flex flex-wrap gap-2 mt-4">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger-soft">Delete Permanently</button>
+      <a href="{% url 'tweet_list' %}" class="btn btn-soft">Cancel</a>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

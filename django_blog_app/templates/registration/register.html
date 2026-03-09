@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Register
+{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-card">
+    <p class="eyebrow">Join Tweet Studio</p>
+    <h1 class="section-title">Create your account</h1>
+    <p class="section-subtitle">Set up your profile and start posting in seconds.</p>
+
+    <form method="post" class="app-form mt-4">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+      <div class="form-error">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      {% for field in form %}
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}
+        <div class="invalid-hint">{{ error }}</div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+
+      <button type="submit" class="btn btn-brand">Register</button>
+    </form>
+
+    <p class="mt-3 mb-0">Already registered? <a href="{% url 'login' %}">Login here</a>.</p>
+  </div>
+</section>
+{% endblock %}

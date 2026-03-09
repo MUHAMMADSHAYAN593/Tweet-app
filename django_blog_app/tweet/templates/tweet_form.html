@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block title %}
+{% if form.instance.pk %}Edit Tweet{% else %}Create Tweet{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<section class="form-shell">
+  <div class="form-card">
+    <p class="eyebrow">Tweet Composer</p>
+    <h1 class="section-title">{% if form.instance.pk %}Edit your tweet{% else %}Craft a new tweet{% endif %}</h1>
+    <p class="section-subtitle">Keep it clear, sharp, and under 280 characters.</p>
+
+    <form method="post" enctype="multipart/form-data" class="app-form mt-4">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+      <div class="form-error">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      {% for field in form %}
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}
+        <small class="d-block mt-1">{{ field.help_text }}</small>
+        {% endif %}
+        {% for error in field.errors %}
+        <div class="invalid-hint">{{ error }}</div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <button class="btn btn-brand" type="submit">{% if form.instance.pk %}Update Tweet{% else %}Publish Tweet{% endif %}</button>
+        <a class="btn btn-soft" href="{% url 'tweet_list' %}">Back to Feed</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+{% endblock %}
